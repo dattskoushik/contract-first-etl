@@ -1,0 +1,12 @@
+version: 2
+
+models:
+  - name: stg_events
+    description: "Hive-partitioned Parquet staging view deduplicated by event_id keeping the latest updated_at."
+    columns:
+      - name: event_id
+        description: "Deterministic event primary key."
+      - name: event_date
+        description: "Business event date carried by the record (supports late-arriving updates)."
+      - name: ingest_date
+        description: "Arrival batch partition date from the Hive event_date= directory key."
