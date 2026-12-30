@@ -1,0 +1,7 @@
+contract_first_etl:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: "{{ env_var('LAKEHOUSE_DB_PATH', '../data/lakehouse.duckdb') }}"
+      threads: 1
